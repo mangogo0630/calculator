@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>價格計算機</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>價格計算機</h1>
+            <p class="subtitle">快速計算含稅總價</p>
+        </div>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <label for="price">價格</label>
+                <div class="input-wrapper">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="price" placeholder="0.00" step="0.01" min="0">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="shipping">運費</label>
+                <div class="input-wrapper">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="shipping" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="quick-buttons">
+                    <button type="button" class="quick-btn" onclick="setShipping(101)">101</button>
+                    <button type="button" class="quick-btn" onclick="setShipping(89)">89</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="service">服務費</label>
+                <div class="input-wrapper">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="service" placeholder="0.00" step="0.01" min="0">
+                </div>
+                <div class="quick-buttons">
+                    <button type="button" class="quick-btn" onclick="setService(65)">65</button>
+                    <button type="button" class="quick-btn" onclick="setService(61)">61</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn calculate-btn" onclick="calculate()">計算總價</button>
+                <button class="btn clear-btn" onclick="clearAll()">清除</button>
+            </div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="results-header">計算結果</div>
+            <div class="result-item">
+                <span class="result-label">原始價格</span>
+                <span class="result-value" id="displayPrice">$0.00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">含稅價格</span>
+                <span class="result-value" id="taxedPrice">$0.00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">稅額</span>
+                <span class="result-value" id="taxAmount">$0.00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">運費</span>
+                <span class="result-value" id="displayShipping">$0.00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">服務費</span>
+                <span class="result-value" id="displayService">$0.00</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">代收費</span>
+                <span class="result-value" id="displayCollection">$30.00</span>
+            </div>
+            <div class="result-item total-item">
+                <span class="result-label">總計</span>
+                <span class="result-value" id="total">$0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
